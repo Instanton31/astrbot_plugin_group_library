@@ -1,0 +1,8 @@
+name: astrbot_plugin_group_library
+display_name: 瞬子群学术资料库
+desc: 经授权导入 QQ 群文件，在群内检索并通过私聊发放短时下载链接。
+version: v1.0.0
+author: Group Library Contributors
+support_platforms:
+  - qq_official
+  - aiocqhttp

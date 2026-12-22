@@ -1,0 +1,9 @@
+-r requirements.txt
+astrbot==4.30.3
+qq-botpy==1.2.1
+pytest==9.2.0
+PyYAML==6.0.5
+ruff==0.17.8
+boto3==1.45.5
+botocore==1.45.5
+aiohttp==3.14.5

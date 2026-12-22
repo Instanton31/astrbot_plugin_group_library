@@ -1,0 +1,26 @@
+CREATE TABLE platform_binding(identity TEXT PRIMARY KEY);
+CREATE TABLE groups(id INTEGER PRIMARY KEY, qq TEXT UNIQUE NOT NULL, scope TEXT UNIQUE NOT NULL, created INTEGER NOT NULL);
+CREATE TABLE blobs(
+ id INTEGER PRIMARY KEY, gid INTEGER NOT NULL REFERENCES groups,
+ sha TEXT NOT NULL, size INTEGER NOT NULL CHECK(size>0), object_key TEXT NOT NULL UNIQUE,
+ state TEXT NOT NULL CHECK(state IN ('PENDING','READY','MISSING')), verified INTEGER,
+ UNIQUE(gid,sha), UNIQUE(gid,id));
+CREATE TABLE jobs(
+ id TEXT PRIMARY KEY, gid INTEGER NOT NULL REFERENCES groups, actor TEXT NOT NULL,
+ source TEXT NOT NULL, idem TEXT NOT NULL, stage TEXT NOT NULL, reserved INTEGER NOT NULL CHECK(reserved>=0),
+ attempts INTEGER NOT NULL DEFAULT 0, error TEXT DEFAULT '', retry_at INTEGER DEFAULT 0,
+ blob INTEGER, created INTEGER NOT NULL, updated INTEGER NOT NULL, charge INTEGER DEFAULT 0,
+ FOREIGN KEY(gid,blob) REFERENCES blobs(gid,id));
+CREATE UNIQUE INDEX idem_active ON jobs(gid,actor,idem) WHERE stage NOT IN ('FAILED','CANCELLED');
+CREATE INDEX due ON jobs(stage,retry_at);
+CREATE TABLE files(
+ id INTEGER PRIMARY KEY, gid INTEGER NOT NULL, blob INTEGER NOT NULL, job TEXT UNIQUE NOT NULL REFERENCES jobs,
+ name TEXT NOT NULL, uploader TEXT NOT NULL, category TEXT NOT NULL DEFAULT '未分类', tags TEXT NOT NULL DEFAULT '',
+ visibility TEXT NOT NULL DEFAULT 'group_private', status TEXT NOT NULL DEFAULT 'READY',
+ created INTEGER NOT NULL, updated INTEGER NOT NULL, FOREIGN KEY(gid,blob) REFERENCES blobs(gid,id));
+CREATE INDEX by_status ON files(gid,status,id);
+CREATE INDEX by_created ON files(gid,created);
+CREATE INDEX by_category ON files(gid,category);
+CREATE TABLE candidates(id INTEGER PRIMARY KEY AUTOINCREMENT, gid INTEGER NOT NULL REFERENCES groups, source TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE audit(id INTEGER PRIMARY KEY,gid INTEGER REFERENCES groups,actor TEXT,action TEXT,ref TEXT,outcome TEXT,created INTEGER);
+CREATE TABLE inventory(id INTEGER PRIMARY KEY CHECK(id=1), extra INTEGER NOT NULL, checked INTEGER NOT NULL, target TEXT NOT NULL);

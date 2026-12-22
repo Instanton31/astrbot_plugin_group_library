@@ -1,0 +1,122 @@
+{
+  "enabled": {
+    "description": "启用资料库，确认下列配置后再打开",
+    "type": "bool",
+    "default": false
+  },
+  "bot_qq_id": {
+    "description": "仅 OneBot 必填，机器人 QQ 号",
+    "type": "string",
+    "default": ""
+  },
+  "allowed_group_ids": {
+    "description": "官方 group_openid 列表，OneBot 使用群号",
+    "type": "list",
+    "default": []
+  },
+  "admin_qq_ids": {
+    "description": "官方 member_openid 列表，OneBot 使用 QQ 号",
+    "type": "list",
+    "default": []
+  },
+  "allow_group_admin": {
+    "description": "仅 OneBot，允许本群群主及管理担任本群资料管理员",
+    "type": "bool",
+    "default": false
+  },
+  "allow_self_archive": {
+    "description": "仅 OneBot，允许成员归档自己上传的文件",
+    "type": "bool",
+    "default": false
+  },
+  "source_hosts": {
+    "description": "经现场核实的 QQ 文件 HTTPS 精确域名，不含协议和端口",
+    "type": "list",
+    "default": []
+  },
+  "bucket": {
+    "description": "专用 R2 私有桶名",
+    "type": "string",
+    "default": ""
+  },
+  "storage_quota_bytes": {
+    "description": "业务总字节上限，最高 100 GB",
+    "type": "int",
+    "default": 100000000000
+  },
+  "group_quota_bytes": {
+    "description": "每群上限（字节）",
+    "type": "int",
+    "default": 100000000000
+  },
+  "max_file_bytes": {
+    "description": "单文件字节上限，最高 4 GiB",
+    "type": "int",
+    "default": 536870912
+  },
+  "per_user_daily_bytes": {
+    "description": "用户每日新增字节（上海时间）",
+    "type": "int",
+    "default": 1073741824
+  },
+  "min_free_disk_bytes": {
+    "description": "暂存后最低剩余磁盘字节",
+    "type": "int",
+    "default": 2147483648
+  },
+  "download_ttl_seconds": {
+    "description": "私聊签名有效秒数，最长 900",
+    "type": "int",
+    "default": 300
+  },
+  "max_pending": {
+    "description": "队列长度上限",
+    "type": "int",
+    "default": 50
+  },
+  "max_attempts": {
+    "description": "任务最多尝试次数",
+    "type": "int",
+    "default": 3
+  },
+  "source_download_timeout": {
+    "description": "源文件下载总超时秒数",
+    "type": "int",
+    "default": 600
+  },
+  "search_page_size": {
+    "description": "每页条数，最高 50",
+    "type": "int",
+    "default": 10
+  },
+  "allowed_extensions": {
+    "description": "允许类型，可缩减，空格分隔",
+    "type": "string",
+    "default": "pdf txt md tex png jpg jpeg webp csv ipynb py jl zip"
+  },
+  "require_scan": {
+    "description": "必须有杀毒引擎（当前没有引擎，开启后拒绝归档）",
+    "type": "bool",
+    "default": false
+  },
+  "adapter": {
+    "type": "string",
+    "description": "适配器，qq_official 或 aiocqhttp",
+    "default": "qq_official"
+  },
+  "platform_id": {
+    "type": "string",
+    "description": "AstrBot 指定机器人平台实例 ID，必填",
+    "default": ""
+  },
+  "c2c_bindings": {
+    "type": "list",
+    "description": "已由管理员核实的映射，每条为 群成员OpenID=私聊OpenID。默认仅精确同 ID",
+    "default": []
+  },
+  "inbox_enabled": {
+    "type": "bool",
+    "description": "允许管理员导入插件专属 inbox 下的分群文件",
+    "default": false
+  }
+}

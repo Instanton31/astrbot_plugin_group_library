@@ -1,0 +1,1 @@
+ALTER TABLE jobs ADD COLUMN verify_only INTEGER NOT NULL DEFAULT 0 CHECK(verify_only IN (0,1));
